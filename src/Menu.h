@@ -1,21 +1,20 @@
-//
-// Created by xaron on 2/24/25.
-//
 
 #ifndef MENU_H
 #define MENU_H
 #include <map>
 #include <memory>
 
-#include "Interaction.h"
+#include "Option.h"
 
 namespace todo {
 
 class Menu {
-    std::map<int, std::unique_ptr<Interaction>> interactions;
+    std::map<int, std::unique_ptr<Option>> options;
 public:
-    void add_option(int index, std::unique_ptr<Interaction> interaction);
-    Interaction& get_option(int index);
+    void add_option(int index, std::unique_ptr<Option> option);
+    Option& get_option(int index);
+    void display() const;
+    void interact();
 };
 
 } // todo
