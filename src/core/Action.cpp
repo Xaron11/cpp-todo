@@ -1,6 +1,6 @@
 
 #include "Action.h"
-#include "Input.h"
+#include "../cli/Input.h"
 #include <iostream>
 
 #include "App.h"

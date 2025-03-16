@@ -1,7 +1,7 @@
 
 #ifndef INTERACTION_H
 #define INTERACTION_H
-#include "Input.h"
+#include "../cli/Input.h"
 
 namespace todo {
 class App;

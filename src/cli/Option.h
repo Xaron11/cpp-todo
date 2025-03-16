@@ -4,7 +4,7 @@
 #include <memory>
 #include <string>
 
-#include "Action.h"
+#include "../core/Action.h"
 
 namespace todo {
     class Menu;
