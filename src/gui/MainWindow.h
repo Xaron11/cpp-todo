@@ -5,6 +5,7 @@
 #include <QMainWindow>
 #include <QListWidget>
 #include <QPushButton>
+#include "TaskListModel.h"
 
 namespace todo {
 
@@ -12,17 +13,19 @@ namespace todo {
         Q_OBJECT
 
     public:
-        explicit MainWindow(QWidget *parent = nullptr);
+        explicit MainWindow(App& app, QWidget *parent = nullptr);
         ~MainWindow();
 
-        private slots:
-            void addTask();
-        void removeTask();
+    private slots:
+        void add_task();
+        void remove_task();
 
     private:
-        QListWidget *taskList;
         QPushButton *addButton;
         QPushButton *removeButton;
+        TaskListModel *model;
+        QListView *listView;
+        App& app;
     };
 }
 #endif // MAINWINDOW_H

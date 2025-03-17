@@ -5,22 +5,24 @@
 
 namespace todo {
 
-MainWindow::MainWindow(QWidget *parent)
-    : QMainWindow(parent) {
+MainWindow::MainWindow(App& app, QWidget *parent)
+    : app(app), QMainWindow(parent)  {
 
     QWidget *centralWidget = new QWidget(this);
     QVBoxLayout *layout = new QVBoxLayout(centralWidget);
 
-    taskList = new QListWidget(this);
+    model = new TaskListModel(app);
+    listView = new QListView();
+    listView->setModel(model);
     addButton = new QPushButton("Add Task", this);
     removeButton = new QPushButton("Remove Task", this);
 
-    layout->addWidget(taskList);
+    layout->addWidget(listView);
     layout->addWidget(addButton);
     layout->addWidget(removeButton);
 
-    connect(addButton, &QPushButton::clicked, this, &MainWindow::addTask);
-    connect(removeButton, &QPushButton::clicked, this, &MainWindow::removeTask);
+    connect(addButton, &QPushButton::clicked, this, &MainWindow::add_task);
+    connect(removeButton, &QPushButton::clicked, this, &MainWindow::remove_task);
 
     setCentralWidget(centralWidget);
     setWindowTitle("To-Do App");
@@ -28,15 +30,15 @@ MainWindow::MainWindow(QWidget *parent)
 
 MainWindow::~MainWindow() {}
 
-void MainWindow::addTask() {
+void MainWindow::add_task() {
     bool ok;
     QString text = QInputDialog::getText(this, "Add Task", "Task:", QLineEdit::Normal, "", &ok);
     if (ok && !text.isEmpty()) {
-        taskList->addItem(text);
+        model->add_task(text);
     }
 }
 
-void MainWindow::removeTask() {
-    delete taskList->currentItem();
+void MainWindow::remove_task() {
+    model->remove_task(listView->currentIndex().row());
 }
 } // todo

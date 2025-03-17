@@ -12,7 +12,7 @@ namespace todo {
 
     int GUI::run() {
         QApplication qt_app(this->app.argc, this->app.argv);
-        MainWindow window;
+        MainWindow window(this->app);
         window.show();
         return qt_app.exec();
     }
