@@ -11,11 +11,10 @@ namespace todo {
 class TaskList {
     std::vector<Task> tasks;
 public:
-    void add_task(std::string &name);
+    void add_task(std::string name);
     void remove_task(int id);
-    Task& get_task(const int id) {
-        return this->tasks[id-1];
-    }
+    Task& get_task(int id);
+
     bool empty() const {
         return this->tasks.empty();
     }
@@ -26,6 +25,14 @@ public:
 
     auto end() {
         return this->tasks.end();
+    }
+
+    size_t size() const {
+        return this->tasks.size();
+    }
+
+    Task& operator[](int index) {
+        return this->tasks[index];
     }
 };
 
